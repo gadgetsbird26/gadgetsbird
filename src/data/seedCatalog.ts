@@ -1,0 +1,55 @@
+import { AdminSystemConfig, StoreSettings } from '../types';
+
+export const DEFAULT_STORE_SETTINGS: StoreSettings = {
+  storeName: 'গ্যাজেটস বার্ড',
+  tagline: 'নির্ভরযোগ্য অডিও, আধুনিক গ্যাজেট এবং সরাসরি ছবি ও ভিডিও রিভিউ।',
+  announcement:
+    'সারা দেশে দ্রুত ক্যাশ অন ডেলিভারি সুবিধা · ৳৫,০০০-এর বেশি অর্ডারে ফ্রি ডেলিভারি',
+  heroTitle: 'প্রতিদিনের ব্যবহারের জন্য আধুনিক ও নির্ভরযোগ্য গ্যাজেট।',
+  heroSubtitle:
+    'আমাদের সংগ্রহে থাকা প্রতিটি গ্যাজেটের নিচে থাকছে বিস্তারিত বর্ণনা এবং সরাসরি ছবি ও ভিডিও দেখার সুবিধা।',
+  heroImageUrl: '/src/assets/images/hero_gadgets_showcase_1796568121777.jpg',
+  logoUrl: '',
+  seoTitle: 'গ্যাজেটস বার্ড — অডিও, স্মার্ট গ্যাজেট ও এক্সেসরিজ স্টোর',
+  seoDescription:
+    'গ্যাজেটস বার্ড থেকে কিনুন নির্ভরযোগ্য অডিও গিয়ার, স্মার্টওয়াচ, কিবোর্ড ও চার্জিং গ্যাজেট সরাসরি ছবি ও ভিডিও রিভিউসহ।',
+  seoKeywords: 'গ্যাজেটস বার্ড, Gadgets Bird, অডিও গিয়ার, স্মার্টওয়াচ, গ্যাজেট বাংলাদেশ',
+  currencySymbol: '৳',
+  deliveryFee: 70,
+  deliveryFeeInsideDhaka: 70,
+  deliveryFeeOutsideDhaka: 130,
+  freeDeliveryThreshold: 5000,
+  contactPhone: '01913821910',
+  contactEmail: 'gadgetsbird26@gmail.com',
+  cashDrawerOpeningBalance: 0,
+  loyaltyCashbackPercent: 2,
+  loyaltyMinCashback: 10,
+  loyaltyTakaPerPoint: 100,
+  loyaltyPointValueTaka: 1,
+};
+
+export const DEFAULT_ADMIN_SYSTEM_CONFIG: AdminSystemConfig = {
+  bkashEnabled: true,
+  bkashNumber: '01913821910',
+  nagadEnabled: false,
+  nagadNumber: '',
+  cardGatewayEnabled: false,
+  cardGatewayName: 'SSLCommerz',
+  courierEnabled: true,
+  courierProvider: 'steadfast',
+  courierStoreId: '',
+  webhookUrl: '',
+  lowStockThreshold: 5,
+  autoInvoiceEnabled: true,
+  smsAlertEnabled: false,
+  emailAlertEnabled: true,
+  pushAlertEnabled: true,
+  alertEmail: 'gadgetsbird26@gmail.com',
+  branchName: 'প্রধান শাখা · ঢাকা',
+  branchAddress: 'ঢাকা, বাংলাদেশ',
+  defaultLanguage: 'bn',
+  aiChatbotEnabled: true,
+  aiAutoRecommend: true,
+  fraudCheckEnabled: true,
+  requireVerifiedOrder: true,
+};

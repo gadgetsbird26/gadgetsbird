@@ -1,0 +1,696 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Gadgets Bird inventory item with pricing, flash sales, bundle offer, stock, color variants, description, and media links.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleBn": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "flashSalePrice": { "type": "number" },
+        "flashSaleEndsAt": { "type": "string", "maxLength": 40 },
+        "bundleLabel": { "type": "string", "maxLength": 80 },
+        "warrantyText": { "type": "string", "maxLength": 200 },
+        "minBargainPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "status": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock"] },
+        "description": { "type": "string", "maxLength": 1200 },
+        "descriptionBn": { "type": "string", "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "photoLink": { "type": "string", "maxLength": 500 },
+        "videoLink": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array" },
+        "colors": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "sellerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "sellerShopName": { "type": "string", "maxLength": 120 },
+        "resellerPrice": { "type": "number" },
+        "suggestedSellMin": { "type": "number" },
+        "suggestedSellMax": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "wholesaleMinQty": { "type": "number" },
+        "packagingCost": { "type": "number" },
+        "resellerBadge": { "type": "string", "enum": ["trending", "winning", "none"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "brand", "price", "stock", "status", "description", "imageUrl", "photoLink", "videoLink", "galleryImages", "featured", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer or staff account profile with isolated PII and admin-controlled role and wallet cash balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "enum": ["customer", "manager", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "cashBalance": { "type": "number" },
+        "loyaltyPoints": { "type": "number" },
+        "lastWalletOrderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "phone", "address", "role", "status", "cashBalance", "photoURL", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative delegated admin grant record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 150 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer or guest order record with line items, shipping details, delivery zone, TrxID payment details, and cash tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 30 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 150 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "shippingAddress": { "type": "string", "maxLength": 300 },
+        "deliveryZone": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "walletUsedAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "cash_counter", "wallet", "mobile_banking"] },
+        "mobilePaymentProvider": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "senderNumber": { "type": "string", "maxLength": 30 },
+        "transactionId": { "type": "string", "maxLength": 60 },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "cash_collected", "paid", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        "cashCollectedAmount": { "type": "number" },
+        "courierName": { "type": "string", "maxLength": 40 },
+        "courierTrackingId": { "type": "string", "maxLength": 80 },
+        "courierBookedAt": { "type": "string", "maxLength": 40 },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "shippingAddress", "items", "subtotal", "deliveryFee", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "cashCollectedAmount", "adminNote", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free public order tracking mirror keyed by orderNumber and phone digits (get only, no list).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 30 },
+        "customerLabel": { "type": "string", "maxLength": 50 },
+        "deliveryZone": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "itemsSummary": { "type": "string", "maxLength": 300 },
+        "itemCount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "cash_counter", "wallet", "mobile_banking"] },
+        "mobilePaymentProvider": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "transactionId": { "type": "string", "maxLength": 60 },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "cash_collected", "paid", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        "courierName": { "type": "string", "maxLength": 40 },
+        "courierTrackingId": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "customerLabel", "deliveryZone", "itemsSummary", "itemCount", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified customer product review with star rating and optional photo, gated to real orders.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 120 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reviewerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "photoDataUrl": { "type": "string", "maxLength": 120000 },
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderTrackingId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "verifiedPurchase": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productTitle", "userId", "reviewerName", "rating", "comment", "approved", "createdAt"]
+    },
+    "RestockAlert": {
+      "title": "RestockAlert",
+      "description": "Customer phone alert request for out-of-stock products or variants (PII admin-only).",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 120 },
+        "colorName": { "type": "string", "maxLength": 40 },
+        "contactPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "status": { "type": "string", "enum": ["pending", "notified"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productTitle", "contactPhone", "status", "createdAt"]
+    },
+    "CashTransaction": {
+      "title": "CashTransaction",
+      "description": "Cash register and wallet adjustment ledger entry managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["cash_in", "cash_out", "cod_settlement", "wallet_credit", "wallet_debit", "refund"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 300 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "recordedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recordedByEmail": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "amount", "category", "note", "referenceId", "recordedByUid", "recordedByEmail", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront configuration including branding, SEO metadata, hero copy, delivery zone rates, mobile payment numbers, flash sale banner, and opening cash balance.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "announcement": { "type": "string", "maxLength": 200 },
+        "heroTitle": { "type": "string", "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "seoTitle": { "type": "string", "maxLength": 140 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "string", "maxLength": 300 },
+        "currencySymbol": { "type": "string", "maxLength": 8 },
+        "deliveryFee": { "type": "number" },
+        "deliveryFeeInsideDhaka": { "type": "number" },
+        "deliveryFeeOutsideDhaka": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "bkashNumber": { "type": "string", "maxLength": 30 },
+        "nagadNumber": { "type": "string", "maxLength": 30 },
+        "rocketNumber": { "type": "string", "maxLength": 30 },
+        "flashSaleTitle": { "type": "string", "maxLength": 100 },
+        "flashSaleEndsAt": { "type": "string", "maxLength": 40 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 150 },
+        "cashDrawerOpeningBalance": { "type": "number" },
+        "loyaltyCashbackPercent": { "type": "number" },
+        "loyaltyMinCashback": { "type": "number" },
+        "loyaltyTakaPerPoint": { "type": "number" },
+        "loyaltyPointValueTaka": { "type": "number" },
+        "resellerPackagingCharge": { "type": "number" },
+        "resellerWholesaleMinQty": { "type": "number" },
+        "resellerMinWithdraw": { "type": "number" },
+        "resellerTrendingTitle": { "type": "string", "maxLength": 120 },
+        "resellerTrendingSubtitle": { "type": "string", "maxLength": 240 },
+        "resellerTrendingEndsAt": { "type": "string", "maxLength": 40 },
+        "resellerCommunityTelegram": { "type": "string", "maxLength": 500 },
+        "resellerCommunityFacebook": { "type": "string", "maxLength": 500 },
+        "resellerGuideVideoUrl": { "type": "string", "maxLength": 500 },
+        "resellerGuideText": { "type": "string", "maxLength": 1200 },
+        "resellerPackagePlansJson": { "type": "string", "maxLength": 20000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "tagline", "announcement", "heroTitle", "heroSubtitle", "heroImageUrl", "currencySymbol", "deliveryFee", "freeDeliveryThreshold", "contactPhone", "contactEmail", "cashDrawerOpeningBalance", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by admins and redeemable at checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "maxDiscountAmount": { "type": "number" },
+        "usageCount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "expiresAtText": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountType", "discountValue", "minOrderAmount", "maxDiscountAmount", "usageCount", "isActive", "expiresAtText", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Customer support inquiries and product reviews with admin response tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderEmail": { "type": "string", "maxLength": 150 },
+        "senderPhone": { "type": "string", "maxLength": 30 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["message", "review"] },
+        "rating": { "type": "number" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "adminReply": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["open", "replied", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderName", "senderEmail", "senderPhone", "productId", "productTitle", "type", "rating", "subject", "message", "adminReply", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative activity audit log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 150 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["product", "order", "user", "cash", "coupon", "support", "settings", "security", "media", "notification", "whatsapp"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "AdminSystemConfig": {
+      "title": "AdminSystemConfig",
+      "description": "Admin-only integrations, courier, automation, notification, and business control preferences.",
+      "type": "object",
+      "properties": {
+        "bkashEnabled": { "type": "boolean" },
+        "bkashNumber": { "type": "string", "maxLength": 30 },
+        "nagadEnabled": { "type": "boolean" },
+        "nagadNumber": { "type": "string", "maxLength": 30 },
+        "cardGatewayEnabled": { "type": "boolean" },
+        "cardGatewayName": { "type": "string", "maxLength": 60 },
+        "courierEnabled": { "type": "boolean" },
+        "courierProvider": { "type": "string", "enum": ["steadfast", "pathao", "redx", "custom"] },
+        "courierStoreId": { "type": "string", "maxLength": 80 },
+        "webhookUrl": { "type": "string", "maxLength": 300 },
+        "lowStockThreshold": { "type": "number" },
+        "autoInvoiceEnabled": { "type": "boolean" },
+        "smsAlertEnabled": { "type": "boolean" },
+        "emailAlertEnabled": { "type": "boolean" },
+        "pushAlertEnabled": { "type": "boolean" },
+        "alertEmail": { "type": "string", "maxLength": 150 },
+        "branchName": { "type": "string", "maxLength": 100 },
+        "branchAddress": { "type": "string", "maxLength": 200 },
+        "defaultLanguage": { "type": "string", "enum": ["bn", "en"] },
+        "aiChatbotEnabled": { "type": "boolean" },
+        "aiAutoRecommend": { "type": "boolean" },
+        "fraudCheckEnabled": { "type": "boolean" },
+        "requireVerifiedOrder": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bkashEnabled", "bkashNumber", "nagadEnabled", "nagadNumber", "cardGatewayEnabled", "cardGatewayName", "courierEnabled", "courierProvider", "courierStoreId", "webhookUrl", "lowStockThreshold", "autoInvoiceEnabled", "smsAlertEnabled", "emailAlertEnabled", "pushAlertEnabled", "alertEmail", "branchName", "branchAddress", "defaultLanguage", "aiChatbotEnabled", "aiAutoRecommend", "fraudCheckEnabled", "requireVerifiedOrder", "updatedAt"]
+    },
+    "StoreNotification": {
+      "title": "StoreNotification",
+      "description": "Broadcast announcement or offer notification sent by admins to all storefront visitors and customers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "type": { "type": "string", "enum": ["offer", "order_update", "alert", "general"] },
+        "linkTarget": { "type": "string", "enum": ["none", "catalog", "media-hub", "cart", "account"] },
+        "isActive": { "type": "boolean" },
+        "sentByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "sentByEmail": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "linkTarget", "isActive", "sentByUid", "sentByEmail", "createdAt", "updatedAt"]
+    },
+    "WhatsAppContact": {
+      "title": "WhatsAppContact",
+      "description": "Admin-managed customer WhatsApp number directory for sending order and offer notifications.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "whatsappNumber": { "type": "string", "pattern": "^[0-9]{8,15}$", "maxLength": 15 },
+        "rawPhone": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "tag": { "type": "string", "enum": ["regular", "vip", "order_customer", "lead"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "lastNotifiedText": { "type": "string", "maxLength": 60 },
+        "addedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "whatsappNumber", "rawPhone", "tag", "note", "lastNotifiedText", "addedByUid", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Persistent compressed product and storefront image asset stored in Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "filename": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp", "image/gif"] },
+        "sizeBytes": { "type": "number" },
+        "dataUrl": { "type": "string", "minLength": 30, "maxLength": 950000 },
+        "uploadedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["filename", "mimeType", "sizeBytes", "dataUrl", "uploadedByUid", "createdAt"]
+    },
+    "SellerApplication": {
+      "title": "SellerApplication",
+      "description": "Become a Seller onboarding request submitted by prospective merchants; PII strictly admin-only.",
+      "type": "object",
+      "properties": {
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 150 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 600 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "sellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantName", "shopName", "phone", "city", "category", "userId", "status", "createdAt", "updatedAt"]
+    },
+    "SellerProfile": {
+      "title": "SellerProfile",
+      "description": "Approved merchant profile granting access to the Seller Dashboard to manage own products.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "appId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 150 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "packageTier": { "type": "string", "enum": ["starting", "full_access", "business_launch"] },
+        "accessDays": { "type": "number", "minimum": 1, "maximum": 3650 },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "moderatorEmails": { "type": "array" },
+        "apiKey": { "type": "string", "maxLength": 80 },
+        "apiDomains": { "type": "array" },
+        "apiAutoOrderPlace": { "type": "boolean" },
+        "apiDeliveryChargePayer": { "type": "string", "enum": ["customer", "reseller"] },
+        "apiLastUsedAt": { "type": "string", "maxLength": 40 },
+        "apiTotalOrders": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "apiFailedOrders": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "shopName", "ownerName", "phone", "city", "category", "status", "approvedBy", "createdAt", "updatedAt"]
+    },
+    "SellerStatus": {
+      "title": "SellerStatus",
+      "description": "PII-free public lookup mirror for checking seller application status by exact application ID (get-only, no list).",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "hasSellerAccount": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "shopName", "city", "category", "status", "hasSellerAccount", "updatedAt"]
+    },
+    "ResellerOrder": {
+      "title": "ResellerOrder",
+      "description": "Order submitted by an approved reseller on behalf of their customer, tracking wholesale price, selling price, profit margin, and delivery status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "resellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "resellerShopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "resellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "productId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "selectedColor": { "type": "string", "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "items": { "type": "array" },
+        "baseUnitPrice": { "type": "number" },
+        "resellerUnitPrice": { "type": "number" },
+        "profitAmount": { "type": "number" },
+        "deliveryZone": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "deliveryFee": { "type": "number" },
+        "packagingCharge": { "type": "number" },
+        "deliveryChargeRule": { "type": "string", "enum": ["customer_cod", "customer_upfront", "reseller_bears"] },
+        "fullAdvancePaid": { "type": "boolean" },
+        "courierCodAmount": { "type": "number" },
+        "advanceOrderCharge": { "type": "number" },
+        "advancePaymentMethod": { "type": "string", "enum": ["mobile_banking", "order_balance"] },
+        "advancePaymentProvider": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "advanceSenderNumber": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "advanceTransactionId": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "advancePaymentStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "thana": { "type": "string", "maxLength": 80 },
+        "customerNote": { "type": "string", "maxLength": 120 },
+        "customerTotal": { "type": "number" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "shippingAddress": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "note": { "type": "string", "maxLength": 400 },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        "courierName": { "type": "string", "maxLength": 40 },
+        "courierTrackingId": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "resellerUid", "resellerShopName", "resellerName", "productId", "productTitle", "quantity", "baseUnitPrice", "resellerUnitPrice", "profitAmount", "deliveryZone", "deliveryFee", "customerTotal", "customerName", "customerPhone", "shippingAddress", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "ResellerWithdrawal": {
+      "title": "ResellerWithdrawal",
+      "description": "In-app withdrawal request submitted by an approved reseller and processed directly by admins.",
+      "type": "object",
+      "properties": {
+        "resellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "resellerShopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "resellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "resellerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "method": { "type": "string", "enum": ["bkash", "nagad", "rocket", "bank"] },
+        "accountNumber": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "amount": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "paid", "rejected"] },
+        "trxId": { "type": "string", "maxLength": 80 },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resellerUid", "resellerShopName", "resellerName", "resellerPhone", "method", "accountNumber", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "ResellerProductRequest": {
+      "title": "ResellerProductRequest",
+      "description": "Product sourcing request submitted by an approved reseller for admin review.",
+      "type": "object",
+      "properties": {
+        "resellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "resellerShopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "resellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "resellerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "details": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "buyPrice": { "type": "string", "maxLength": 40 },
+        "sellPrice": { "type": "string", "maxLength": 40 },
+        "supplierLink": { "type": "string", "maxLength": 500 },
+        "note": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resellerUid", "resellerShopName", "resellerName", "resellerPhone", "name", "details", "status", "createdAt", "updatedAt"]
+    },
+    "ResellerWalletEntry": {
+      "title": "ResellerWalletEntry",
+      "description": "Order Balance top-up request or Earning-to-Order Balance transfer ledger entry.",
+      "type": "object",
+      "properties": {
+        "resellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "resellerShopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "resellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "resellerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "entryType": { "type": "string", "enum": ["order_topup", "transfer_to_order", "transfer_to_earning", "admin_credit", "admin_debit"] },
+        "amount": { "type": "number" },
+        "paymentProvider": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "senderNumber": { "type": "string", "maxLength": 30 },
+        "transactionId": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resellerUid", "resellerShopName", "resellerName", "resellerPhone", "entryType", "amount", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ResellerPackageRequest": {
+      "title": "ResellerPackageRequest",
+      "description": "Reseller membership package renewal or upgrade request.",
+      "type": "object",
+      "properties": {
+        "resellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "resellerShopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "resellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "resellerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "packageTier": { "type": "string", "enum": ["starting", "full_access", "business_launch"] },
+        "actionType": { "type": "string", "enum": ["renew", "upgrade"] },
+        "packageName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "durationDays": { "type": "number" },
+        "amount": { "type": "number" },
+        "paymentProvider": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "senderNumber": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "transactionId": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resellerUid", "resellerShopName", "resellerName", "resellerPhone", "packageTier", "actionType", "packageName", "durationDays", "amount", "paymentProvider", "senderNumber", "transactionId", "status", "createdAt", "updatedAt"]
+    },
+    "ResellerModerator": {
+      "title": "ResellerModerator",
+      "description": "Delegated moderator (max 2) authorized by a reseller owner to assist with orders and products.",
+      "type": "object",
+      "properties": {
+        "resellerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "resellerShopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "moderatorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "moderatorEmail": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "addedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resellerUid", "resellerShopName", "moderatorName", "moderatorEmail", "status", "addedByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog and admin-editable inventory items."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer and staff profiles with PII isolated to owner and admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Delegated admin grant records."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer and guest orders with delivery zones and TrxID payment details."
+    },
+    "/orderTracking/{trackId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "PII-free public order tracking lookup mirror (get-only for customers)."
+    },
+    "/productReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer product reviews with star ratings and optional photos."
+    },
+    "/restockAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/RestockAlert" },
+      "description": "Admin-readable restock alert requests submitted by shoppers."
+    },
+    "/cashTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/CashTransaction" },
+      "description": "Admin-only cash register and wallet ledger entries."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront configuration, SEO metadata, delivery rates, mobile payment numbers, and flash sale settings."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional coupons managed by admins."
+    },
+    "/supportMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Customer inquiries and product reviews."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin security and activity logs."
+    },
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminSystemConfig" },
+      "description": "Admin-only integrations, notifications, automation, and business control config."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/StoreNotification" },
+      "description": "Broadcast notifications published by admins for storefront visitors and customers."
+    },
+    "/whatsappContacts/{contactId}": {
+      "schema": { "$ref": "#/entities/WhatsAppContact" },
+      "description": "Admin-only customer WhatsApp contact directory for WhatsApp notifications."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Persistent uploaded storefront and product images served via /api/media/:assetId."
+    },
+    "/sellerApplications/{appId}": {
+      "schema": { "$ref": "#/entities/SellerApplication" },
+      "description": "Become a Seller applications submitted by merchants; open create, owner or admin read, admin manage."
+    },
+    "/sellers/{userId}": {
+      "schema": { "$ref": "#/entities/SellerProfile" },
+      "description": "Approved seller profiles managed by admins; owners can read their own profile to access the Seller Dashboard."
+    },
+    "/sellerStatus/{appId}": {
+      "schema": { "$ref": "#/entities/SellerStatus" },
+      "description": "PII-free reseller application status lookup mirror (get-only by exact appId, no list)."
+    },
+    "/resellerOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/ResellerOrder" },
+      "description": "Reseller-submitted customer orders with wholesale price, selling price, and profit tracking (owner or admin read, reseller create, admin manage)."
+    },
+    "/resellerWithdrawals/{withdrawId}": {
+      "schema": { "$ref": "#/entities/ResellerWithdrawal" },
+      "description": "In-app withdrawal requests from approved resellers (owner create/read, admin read/manage)."
+    },
+    "/resellerProductRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ResellerProductRequest" },
+      "description": "Product sourcing requests from approved resellers (owner create/read, admin read/manage)."
+    },
+    "/resellerWalletEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/ResellerWalletEntry" },
+      "description": "Reseller order balance top-ups and earning-to-order transfers."
+    },
+    "/resellerPackageRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ResellerPackageRequest" },
+      "description": "Reseller membership package renewal and upgrade requests."
+    },
+    "/resellerModerators/{modId}": {
+      "schema": { "$ref": "#/entities/ResellerModerator" },
+      "description": "Reseller team moderators (up to 2 per reseller)."
+    }
+  }
+}

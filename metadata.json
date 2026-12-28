@@ -1,0 +1,6 @@
+{
+  "name": "Gadgets Bird",
+  "description": "Curated hardware storefront with responsive media galleries, customer cash wallet, and full-control inventory admin console.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
